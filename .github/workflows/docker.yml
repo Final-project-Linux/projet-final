@@ -1,0 +1,5 @@
+# Nom du workflow
+name: docker
+# Declenche a chaque pull request
+on:
+  pull_request:
