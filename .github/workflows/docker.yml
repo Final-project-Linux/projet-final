@@ -10,3 +10,5 @@ jobs:
     steps:
       # Recupere le code du depot
       - uses: actions/checkout@v4
+      # Construit l'image Docker
+      - run: docker build -t projet-final .
