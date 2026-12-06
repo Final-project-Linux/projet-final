@@ -34,5 +34,3 @@ if (footerText) {
         `© ${new Date().getFullYear()} TechNova. Tous droits réservés.`;
 }
 
-// CONSOLE MESSAGE
-console.log("TechNova website loaded successfully!");
