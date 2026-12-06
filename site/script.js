@@ -27,7 +27,7 @@ navLinks.forEach(function (link) {
 });
 
 // CURRENT YEAR IN FOOTER
-const footerText = document.querySelector("footer p:nth-of-type(1)");
+const footerText = document.getElementById("copyright");
 
 if (footerText) {
     footerText.textContent =
