@@ -1,6 +1,6 @@
 #!/bin/bash
-# Nom du conteneur
-conteneur="site"
+# Nom du conteneur : premier argument, "site" par défaut
+conteneur="${1:-site}"
 
 # Vérifier que le conteneur existe
 if ! docker inspect "$conteneur" > /dev/null 2>&1; then
