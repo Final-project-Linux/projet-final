@@ -15,4 +15,17 @@ logs=$(docker logs "$conteneur" 2>/dev/null | grep -E '"[A-Z]+ [^ ]+ HTTP/')
 if [ -z "$logs" ]; then
     echo "Aucune visite enregistrée pour le conteneur '$conteneur'."
     exit 1
-fi
+fi# Nombre total de requêtes
+requetes=$(echo "$logs" | wc -l)
+# Nombre d'erreurs 404
+erreurs=$(echo "$logs" | awk '$9 == 404' | wc -l)
+# IP la plus active
+ip=$(echo "$logs" | awk '{print $1}' | sort | uniq -c | sort -rn | head -n 1 | awk '{print $2}')
+# Page la plus demandée
+page=$(echo "$logs" | awk '{print $7}' | sort | uniq -c | sort -rn | head -n 1 | awk '{print $2}')
+
+# Afficher les résultats
+echo "Requêtes             : $requetes"
+echo "Erreurs 404          : $erreurs"
+echo "IP la plus active    : $ip"
+echo "Page la plus visitée : $page"
