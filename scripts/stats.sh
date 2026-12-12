@@ -20,14 +20,14 @@ fi
 # Nombre total de requêtes
 requetes=$(echo "$logs" | wc -l)
 # Nombre d'erreurs 404
-erreurs=$(echo "$logs" | awk '$9 == 404' | wc -l)
+erreurs=$(echo "$logs" | cut -d' ' -f9 | grep -c '^404$')
 # IP la plus active
-ip=$(echo "$logs" | awk '{print $1}' | sort | uniq -c | sort -rn | head -n 1 | awk '{print $2}')
+ip=$(echo "$logs" | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -n 1 | awk '{print $2}')
 # Page la plus demandée
-page=$(echo "$logs" | awk '{print $7}' | sort | uniq -c | sort -rn | head -n 1 | awk '{print $2}')
+page=$(echo "$logs" | cut -d' ' -f7 | sort | uniq -c | sort -rn | head -n 1 | awk '{print $2}')
 
 # Afficher les résultats
 echo "Requêtes             : $requetes"
 echo "Erreurs 404          : $erreurs"
 echo "IP la plus active    : $ip"
-echo "Page la plus visitée : $page"
+echo "Page la plus demandée : $page"
