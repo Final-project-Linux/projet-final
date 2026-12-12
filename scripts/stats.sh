@@ -15,7 +15,9 @@ logs=$(docker logs "$conteneur" 2>/dev/null | grep -E '"[A-Z]+ [^ ]+ HTTP/')
 if [ -z "$logs" ]; then
     echo "Aucune visite enregistrée pour le conteneur '$conteneur'."
     exit 1
-fi# Nombre total de requêtes
+fi
+
+# Nombre total de requêtes
 requetes=$(echo "$logs" | wc -l)
 # Nombre d'erreurs 404
 erreurs=$(echo "$logs" | awk '$9 == 404' | wc -l)
