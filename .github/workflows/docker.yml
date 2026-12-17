@@ -1,6 +1,6 @@
 # Nom du workflow
-name: docker
-# Declenche a chaque pull request
+name: Docker
+# Déclenché à chaque pull request
 on:
   pull_request:
 jobs:
@@ -8,7 +8,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # Recupere le code du depot
+      # Récupère le code du dépôt
       - uses: actions/checkout@v4
       # Construit l'image Docker
       - run: docker build -t projet-final .
