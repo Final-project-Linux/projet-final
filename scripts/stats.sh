@@ -19,7 +19,7 @@ if [ -z "$logs" ]; then
     exit 1
 fi
 
-# Nombre total de requêtes
+# Nombre total de requêtes, calculé à partir des lignes de logs HTTP du conteneur
 requetes=$(echo "$logs" | wc -l)
 # Nombre d'erreurs 404
 erreurs=$(echo "$logs" | cut -d' ' -f9 | grep -c '^404$')
