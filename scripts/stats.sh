@@ -28,7 +28,7 @@ ip=$(echo "$logs" | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -n 1 | awk 
 # Page la plus demandée
 page=$(echo "$logs" | cut -d' ' -f7 | sort | uniq -c | sort -rn | head -n 1 | awk '{print $2}')
 
-# Afficher les résultats
+# Afficher les quatre statistiques calculées avec des pipes
 echo "Requêtes             : $requetes"
 echo "Erreurs 404          : $erreurs"
 echo "IP la plus active    : $ip"
