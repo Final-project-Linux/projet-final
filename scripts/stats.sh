@@ -1,4 +1,6 @@
 #!/bin/bash
+# Statistiques de visites du site à partir des logs Docker
+# Usage : ./scripts/stats.sh [nom-du-conteneur]
 # Nom du conteneur : premier argument, "site" par défaut
 conteneur="${1:-site}"
 
